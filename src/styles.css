@@ -1,0 +1,431 @@
+:root {
+  color: #172026;
+  background: #eef2f4;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr) 300px;
+  min-height: 100vh;
+}
+
+.sidebar,
+.action-panel {
+  background: #fbfcfc;
+  border-color: #dce4e8;
+  border-style: solid;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 20px;
+  border-width: 0 1px 0 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  color: #ffffff;
+  background: #195d66;
+  font-weight: 800;
+}
+
+.brand h1,
+.action-panel h2,
+.panel-form h2 {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.25;
+}
+
+.brand p,
+.panel-copy,
+.muted-panel p {
+  margin: 4px 0 0;
+  color: #6b7c85;
+  font-size: 13px;
+}
+
+.tree-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: auto;
+}
+
+.tree-list__item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  min-height: 58px;
+  padding: 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+}
+
+.tree-list__item.active {
+  background: #e7f3f2;
+  border-color: #acd2ce;
+}
+
+.tree-list__item input {
+  min-width: 0;
+  width: 100%;
+}
+
+.tree-list__name {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  text-align: left;
+  background: transparent;
+}
+
+.tree-list__name span {
+  overflow: hidden;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tree-list__name small {
+  color: #6b7c85;
+}
+
+.tree-list__actions {
+  display: flex;
+  gap: 4px;
+}
+
+.workspace {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-width: 0;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 18px;
+  background: #ffffff;
+  border-bottom: 1px solid #dce4e8;
+}
+
+.toolbar__actions,
+.button-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.search-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: min(420px, 100%);
+  padding: 8px 11px;
+  border: 1px solid #ccd7dc;
+  border-radius: 8px;
+  background: #f8fafb;
+}
+
+.search-field span {
+  color: #60717a;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.search-field input {
+  width: 100%;
+  min-width: 120px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+}
+
+.graph-area {
+  min-height: 0;
+}
+
+.react-flow {
+  background: #f4f7f8;
+}
+
+.person-node {
+  width: 210px;
+  min-height: 88px;
+  padding: 14px;
+  border: 1px solid #bed0d7;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 10px 24px rgba(35, 50, 56, 0.08);
+  transition:
+    border-color 120ms ease,
+    box-shadow 120ms ease,
+    transform 120ms ease;
+}
+
+.person-node:hover,
+.person-node.selected {
+  border-color: #195d66;
+  box-shadow: 0 14px 28px rgba(25, 93, 102, 0.18);
+}
+
+.person-node.highlighted {
+  border-color: #c89018;
+  box-shadow: 0 0 0 3px rgba(200, 144, 24, 0.2);
+}
+
+.person-node__top {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.person-node__top strong {
+  overflow-wrap: anywhere;
+  line-height: 1.2;
+}
+
+.person-node__date {
+  margin-top: 10px;
+  color: #65757d;
+  font-size: 13px;
+}
+
+.gender {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.gender--male {
+  background: #3867b7;
+}
+
+.gender--female {
+  background: #b64e73;
+}
+
+.gender--unknown {
+  background: #70818a;
+}
+
+.react-flow__edge.edge-selected path {
+  stroke: #195d66;
+  stroke-width: 3;
+}
+
+.empty-canvas {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  color: #6b7c85;
+  background: #f4f7f8;
+  font-weight: 700;
+}
+
+.action-panel {
+  padding: 20px;
+  border-width: 0 0 0 1px;
+}
+
+.muted-panel {
+  color: #60717a;
+}
+
+.person-details {
+  display: grid;
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.person-details div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e3eaed;
+}
+
+.person-details dt {
+  color: #6b7c85;
+  font-size: 13px;
+}
+
+.person-details dd {
+  margin: 0;
+  font-weight: 700;
+  text-align: right;
+}
+
+.panel-actions,
+.panel-form {
+  display: grid;
+  gap: 12px;
+}
+
+.panel-form__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.panel-form label {
+  display: grid;
+  gap: 7px;
+  color: #52656f;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+input,
+select {
+  min-height: 38px;
+  padding: 8px 10px;
+  border: 1px solid #cbd8de;
+  border-radius: 8px;
+  color: #172026;
+  background: #ffffff;
+}
+
+.primary-button,
+.secondary-button,
+.danger-button,
+.icon-button {
+  min-height: 36px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-weight: 800;
+}
+
+.primary-button {
+  padding: 0 14px;
+  color: #ffffff;
+  background: #195d66;
+}
+
+.secondary-button {
+  padding: 0 14px;
+  color: #23404a;
+  background: #ffffff;
+  border-color: #cbd8de;
+}
+
+.danger-button {
+  padding: 0 14px;
+  color: #ffffff;
+  background: #b33b35;
+}
+
+.icon-button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  padding: 0;
+  color: #52656f;
+  background: transparent;
+}
+
+.icon-button:hover {
+  background: #edf2f4;
+}
+
+.icon-button.danger:hover {
+  color: #b33b35;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.hidden-file {
+  display: none;
+}
+
+@media (max-width: 980px) {
+  .app-shell {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+
+  .action-panel {
+    grid-column: 1 / -1;
+    border-width: 1px 0 0;
+  }
+}
+
+@media (max-width: 720px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    border-width: 0 0 1px;
+  }
+
+  .toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .toolbar__actions {
+    justify-content: stretch;
+  }
+
+  .toolbar__actions button {
+    flex: 1;
+  }
+
+  .graph-area {
+    min-height: 520px;
+  }
+}

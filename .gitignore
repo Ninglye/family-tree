@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.npm-cache/
+.git-codex/
+*.log
+*.tsbuildinfo
+.DS_Store
+git remote add origin https://github.com/Ninglye/family-tree.git
+git branch -M main
+git push -u origin main
